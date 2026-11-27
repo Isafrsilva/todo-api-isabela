@@ -1,5 +1,3 @@
-// CONTROLLER: recebe da rota, chama o service e devolve a resposta.
-
 const tarefaService = require("../services/tarefaService");
 
 async function listar(req, res) {
