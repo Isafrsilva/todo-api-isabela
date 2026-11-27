@@ -22,7 +22,8 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 ## Diagrama de classes
 
-![Diagrama de classes](docs/docs_diagrama-classes (2).png)
+![Diagrama de classes]![Diagrama de classes](docs/docs_diagrama-classes%20(2).png)
+
 
 ---
 
