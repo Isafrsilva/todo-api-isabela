@@ -75,5 +75,5 @@ Bônus: 2 de 5
 
 - **O que foi mais difícil:** Acho que consertar os erros que estavam acontecendo no código e no banco. Senti bastante dificuldade porque havia termos e ferramentas que eu nunca tinha visto e foi a minha primeira vez usando.
 
-- **O que eu faria diferente:** Sinto que fiz o projeto com bastante coerência e dedicação, mas da próxima vez eu testaria cada rota aos poucos antes de juntar tudo, para encontrar os erros mais rápido.
+- **O que eu faria diferente:** Sinto que fiz o projeto com bastante coerência e dedicação, mas da próxima vez eu testaria cada rota aos poucos antes de juntar tudo, (pois acabei esquecendo de 2 ou 3 COMMITS do Sprint 2) para encontrar os erros mais rápido.
 
