@@ -48,7 +48,7 @@ Bônus: 2 de 5
 
 **Quadro no início:**
 
-![Quadro no início do Sprint 2](docs/sprint2-inicio.png .png)
+![Quadro no início do Sprint 2](docs/sprint2-inicio.png)
 
 **Quadro no fim:**
 
