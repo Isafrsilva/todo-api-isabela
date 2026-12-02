@@ -1,12 +1,12 @@
 const { db } = require("../config/db");
 
-
 const PRIORIDADES = ["baixa", "media", "alta"];
 const STATUS = ["a_fazer", "fazendo", "feita"];
 
 async function listarTarefas(filtros) {
   const [linhas] = await db.query(
-    "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id",);
+    "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id"
+  );
   let resultado = linhas;
 
   if (filtros.status) {
@@ -14,7 +14,7 @@ async function listarTarefas(filtros) {
   }
   if (filtros.prioridade) {
     resultado = resultado.filter(
-      (tarefa) => tarefa.prioridade === filtros.prioridade,
+      (tarefa) => tarefa.prioridade === filtros.prioridade
     );
   }
 
@@ -22,23 +22,25 @@ async function listarTarefas(filtros) {
 }
 
 async function buscarTarefaPorId(id) {
-  const [linhas] = await db.query( 
-    "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id WHERE tarefas.id = ?",);
+  const [linhas] = await db.query(
+    "SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id WHERE tarefas.id = ?",
+    [id]
+  );
   return linhas[0];
 }
 
 async function criarTarefa(dados) {
   const [resultado] = await db.query(
     "INSERT INTO tarefas (titulo, prioridade, status, categoria_id) VALUES (?, ?, ?, ?)",
-    [dados.titulo, dados.prioridade, dados.status, dados.categoria.id ?? null],
+    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null]
   );
   return await buscarTarefaPorId(resultado.insertId);
 }
 
 async function atualizarTarefa(id, dados) {
-  const [resultado] = await db.query (
-    "UPDATE tarefas SET titulo = ?, prioridade = ?, status = ?, categoria_id = ?  WHERE id = ",
-    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id || null],
+  const [resultado] = await db.query(
+    "UPDATE tarefas SET titulo = ?, prioridade = ?, status = ?, categoria_id = ? WHERE id = ?",
+    [dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null, id]
   );
   if (resultado.affectedRows === 0) return null;
   return await buscarTarefaPorId(id);
@@ -88,5 +90,6 @@ module.exports = {
   deletarTarefa,
   validarTarefa,
 };
+
 
 

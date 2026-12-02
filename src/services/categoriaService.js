@@ -18,7 +18,7 @@ return null;
 
 async function criarCategoria(dados) {
 const [resultado] = await db.query("INSERT INTO categorias (nome) VALUES (?)", 
-    [dados.categorias,]
+    [dados.nome]
 );
 return await buscarCategoriaPorId(resultado.insertId);
 }

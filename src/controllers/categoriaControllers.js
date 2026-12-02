@@ -1,35 +1,37 @@
 const categoriaService = require("../services/categoriaService");
 
 async function listar(req, res, next) {
-try {
-const categorias = await categoriaService.listarCategorias();
-res.status(200).json(categorias);
-} catch (err) {
-next(err);
-}
+  try {
+    const categorias = await categoriaService.listarCategorias();
+    res.status(200).json(categorias);
+  } catch (err) {
+    next(err);
+  }
 }
 
-async function buscarPorId(req, res) {
-  const categoria = await categoriaService.buscarTarefaPorId(req.params.id);
-  if (!categoria) {
-    res.status(404).json({ erro: "Tarefa nao encontrada" });
-    return;
+async function buscarPorId(req, res, next) {
+  try {
+    const categoria = await categoriaService.buscarCategoriaPorId(req.params.id);
+    if (!categoria) {
+      return res.status(404).json({ erro: "Categoria nao encontrada" });
+    }
+    res.status(200).json(categoria);
+  } catch (err) {
+    next(err);
   }
-  res.status(200).json(tarefa);
 }
 
 async function criar(req, res, next) {
-try {
-const erro = categoriaService.validarCategoria(req.body);
-if (erro) {
-return res.status(400).json({ erro });}
-const novaCategoria = await categoriaService.criarCategoria(req.body);
-res.status(201).json(novaCategoria); } catch (err) {
-next(err);
-}
-
-  const novaTarefa = await categoriaService.criarCategoria(req.body);
-  res.status(201).json(novaCategoria);
+  try {
+    const erro = categoriaService.validarCategoria(req.body);
+    if (erro) {
+      return res.status(400).json({ erro });
+    }
+    const novaCategoria = await categoriaService.criarCategoria(req.body);
+    res.status(201).json(novaCategoria);
+  } catch (err) {
+    next(err);
+  }
 }
 
 async function atualizar(req, res, next) {
@@ -51,13 +53,16 @@ async function atualizar(req, res, next) {
   }
 }
 
-async function deletar(req, res) {
-  const apagou = await categoriaService.deletarCategoria(req.params.id);
-  if (!apagou) {
-    res.status(404).json({ erro: "Tarefa nao encontrada" });
-    return;
+async function deletar(req, res, next) {
+  try {
+    const apagou = await categoriaService.deletarCategoria(req.params.id);
+    if (!apagou) {
+      return res.status(404).json({ erro: "Categoria nao encontrada" });
+    }
+    res.status(204).send();
+  } catch (err) {
+    next(err);
   }
-  res.status(204).send();
 }
 
 module.exports = {
@@ -67,3 +72,4 @@ module.exports = {
   atualizar,
   deletar,
 };
+
