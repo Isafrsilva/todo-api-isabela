@@ -12,19 +12,28 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 4. `npm run dev` → o terminal mostra `Conectado ao MySQL!`.
 5. Para conferir a API, em outro terminal: `npm run conferir`.
 
-## Endpoints
 
-_(Sprint 2: uma linha para cada rota da API)_
+## Endpoints
 
 | Método | Rota | O que faz | Status de sucesso |
 |---|---|---|:---:|
-| GET | /tarefas | _(preencher)_ | 200 |
+| GET | /tarefas | Lista todas as tarefas (com filtros opcionais de status e prioridade) | 200 |
+| GET | /tarefas/:id | Busca uma tarefa específica pelo ID | 200 |
+| POST | /tarefas | Cria uma nova tarefa | 201 |
+| PUT | /tarefas/:id | Atualiza todos os dados de uma tarefa existente | 200 |
+| PATCH | /tarefas/:id | Atualiza parcialmente os dados de uma tarefa existente | 200 |
+| DELETE | /tarefas/:id | Remove uma tarefa pelo ID | 204 |
+| GET | /categorias | Lista todas as categorias | 200 |
+| GET | /categorias/:id | Busca uma categoria específica pelo ID | 200 |
+| POST | /categorias | Cria uma nova categoria | 201 |
+| PUT | /categorias/:id | Atualiza o nome de uma categoria existente | 200 |
+| PATCH | /categorias/:id | Atualiza parcialmente uma categoria existente | 200 |
+| DELETE | /categorias/:id | Remove uma categoria pelo ID (caso não tenha tarefas vinculadas) | 204 |
+
 
 ## Diagrama de classes
 
-![Diagrama de classes]![Diagrama de classes](docs/docs_diagrama-classes%20(2).png)
-
-
+![Diagrama de classes](docs/docs_diagrama-classes%20(2).png)
 ---
 
 # Acompanhamento do projeto
@@ -54,7 +63,9 @@ Bônus: 2 de 5
 
 ![Quadro no fim do Sprint 2](docs/sprint2-fim.png)
 
-**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Sprint 2: 8 de 8 · Bônus: _(preencher)_ de 5
+**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Sprint 2: 8 de 8 · Bônus: 5 de 5
+
+![placar](docs/placarfinal.png)
 
 ## Reflexão final
 
