@@ -69,6 +69,11 @@ Bônus: 2 de 5
 
 ## Reflexão final
 
-- **O que aprendi:** _(preencher)_
-- **O que foi mais difícil:** _(preencher)_
-- **O que eu faria diferente:** _(preencher)_
+## Reflexão final
+
+- **O que aprendi:** Nessa etapa do SENAI aprendi diversas coisas novas que jamais imaginei existir. Senti muita dificuldade, pois são termos que não consigo decorar de primeira, além de enfrentar erros e mais erros. Só que o principal foi a **PERSISTÊNCIA** e não desistir! Os professores sempre estavam lá para ajudar, assim como meus amigos, com quem trabalhei em equipe. Esse projeto foi a prova de que consigo, mesmo quando tudo parece difícil.
+
+- **O que foi mais difícil:** Acho que consertar os erros que estavam acontecendo no código e no banco. Senti bastante dificuldade porque havia termos e ferramentas que eu nunca tinha visto e foi a minha primeira vez usando.
+
+- **O que eu faria diferente:** Sinto que fiz o projeto com bastante coerência e dedicação, mas da próxima vez eu testaria cada rota aos poucos antes de juntar tudo, para encontrar os erros mais rápido.
+
